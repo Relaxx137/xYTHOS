@@ -1,0 +1,441 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+
+  /* OPENMYTHOS fluid-glass tokens — two-color iridescent scheme.
+     Defaults to Lavender (#B984FF) + Crimson Red (#DC143C).
+     Override at runtime via --om-primary / --om-secondary CSS vars
+     (set by setColorScheme in the store, picked from the onboarding modal). */
+  --om-primary: #B984FF;
+  --om-secondary: #DC143C;
+
+  --color-om-bg: #05030C;
+  --color-om-glass: rgba(255, 255, 255, 0.05);
+  --color-om-glass-strong: rgba(255, 255, 255, 0.09);
+  --color-om-stroke: rgba(255, 255, 255, 0.14);
+  --color-om-stroke-hot: rgba(255, 255, 255, 0.28);
+  --color-om-cyan: var(--om-primary);
+  --color-om-violet: var(--om-primary);
+  --color-om-pink: var(--om-secondary);
+  --color-om-amber: var(--om-secondary);
+  --color-om-text: rgba(255, 255, 255, 0.94);
+  --color-om-text-muted: rgba(255, 255, 255, 0.62);
+  --color-om-text-faint: rgba(255, 255, 255, 0.38);
+}
+
+:root {
+  --radius: 16px;
+  --background: oklch(0.02 0.01 280);
+  --foreground: oklch(0.98 0.005 280);
+  --card: oklch(0.06 0.01 280);
+  --card-foreground: oklch(0.98 0.005 280);
+  --popover: oklch(0.06 0.01 280);
+  --popover-foreground: oklch(0.98 0.005 280);
+  --primary: oklch(0.7 0.18 200);
+  --primary-foreground: oklch(0.02 0.01 280);
+  --secondary: oklch(0.15 0.02 280);
+  --secondary-foreground: oklch(0.98 0.005 280);
+  --muted: oklch(0.12 0.01 280);
+  --muted-foreground: oklch(0.65 0.02 280);
+  --accent: oklch(0.7 0.18 320);
+  --accent-foreground: oklch(0.02 0.01 280);
+  --destructive: oklch(0.65 0.25 25);
+  --border: rgba(255, 255, 255, 0.10);
+  --input: rgba(255, 255, 255, 0.10);
+  --ring: rgba(255, 255, 255, 0.18);
+}
+
+.dark {
+  --background: oklch(0.02 0.01 280);
+  --foreground: oklch(0.98 0.005 280);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html, body {
+    background: var(--color-om-bg);
+    color: var(--color-om-text);
+    overscroll-behavior: none;
+    font-family: var(--font-mono-xythos), 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+  }
+  body {
+    font-feature-settings: "ss01", "cv11", "cv02";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    font-size: 13px;
+    line-height: 1.55;
+  }
+  /* Headings can use the mono too — terminal feel throughout */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-mono-xythos), 'JetBrains Mono', monospace;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ──────────────────────────────────────────────────────────
+   OPENMYTHOS fluid-glass primitives
+   ────────────────────────────────────────────────────────── */
+
+.om-glass {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.03) 45%,
+    rgba(255, 255, 255, 0.06) 100%
+  );
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 24px 60px -20px rgba(0, 0, 0, 0.65),
+    0 4px 18px -6px rgba(0, 0, 0, 0.4);
+  border-radius: 24px;
+}
+
+.om-glass::before {
+  /* specular sheen — top-left highlight */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 80% at 12% 0%,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.06) 25%,
+    transparent 55%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.om-glass::after {
+  /* edge refraction — bottom-right cool glow */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    100% 100% at 100% 100%,
+    rgba(185, 132, 255, 0.16) 0%,
+    rgba(56, 240, 208, 0.08) 35%,
+    transparent 60%
+  );
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.om-glass-tight {
+  /* compact glass for cards / chips */
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.025) 60%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.12),
+    0 10px 30px -10px rgba(0, 0, 0, 0.55);
+}
+
+.om-glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+}
+
+.om-iridescent-text {
+  background: linear-gradient(
+    100deg,
+    var(--om-primary) 0%,
+    var(--om-secondary) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: om-iridescent-pan 9s ease-in-out infinite;
+}
+
+@keyframes om-iridescent-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.om-iridescent-ring {
+  background: conic-gradient(
+    from 0deg,
+    var(--om-primary) 0%,
+    var(--om-secondary) 50%,
+    var(--om-primary) 100%
+  );
+}
+
+.om-glow-cyan { box-shadow: 0 0 60px -10px var(--om-primary), 0 0 20px -4px var(--om-primary); }
+.om-glow-violet { box-shadow: 0 0 60px -10px var(--om-primary), 0 0 20px -4px var(--om-primary); }
+.om-glow-pink { box-shadow: 0 0 60px -10px var(--om-secondary), 0 0 20px -4px var(--om-secondary); }
+
+.om-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+}
+
+.om-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.om-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.om-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.10); border-radius: 999px; }
+.om-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.20); }
+
+.om-scrollbar-none { scrollbar-width: none; -ms-overflow-style: none; }
+.om-scrollbar-none::-webkit-scrollbar { display: none; }
+
+.om-cursor-blink::after {
+  content: "▍";
+  display: inline-block;
+  margin-left: 1px;
+  color: var(--color-om-cyan);
+  animation: om-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes om-blink { 50% { opacity: 0; } }
+
+.om-dot-pulse {
+  animation: om-dot 1.4s ease-in-out infinite both;
+}
+@keyframes om-dot {
+  0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+  40% { opacity: 1; transform: scale(1.1); }
+}
+
+.om-shimmer {
+  background: linear-gradient(
+    100deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+  animation: om-shimmer-pan 1.6s linear infinite;
+}
+@keyframes om-shimmer-pan {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.om-orb-breath {
+  animation: om-breath 5s ease-in-out infinite;
+}
+@keyframes om-breath {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.04); filter: brightness(1.15); }
+}
+
+.om-typing-caret {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--color-om-cyan);
+  vertical-align: -0.1em;
+  animation: om-blink 0.9s steps(2, start) infinite;
+}
+
+/* ──────────────────────────────────────────────────────────
+   Terminal aesthetic — OpenMythos-inspired
+   ────────────────────────────────────────────────────────── */
+
+/* Block caret for inputs */
+.om-caret {
+  caret-color: var(--color-om-cyan);
+  caret-shape: block;
+}
+
+/* Braille spinner (used by thinking indicator) */
+.om-braille-spinner {
+  display: inline-block;
+  font-family: var(--font-mono-xythos), 'JetBrains Mono', monospace;
+  color: var(--color-om-cyan);
+  font-size: 0.95em;
+  animation: om-braille-spin 1.2s steps(10) infinite;
+}
+@keyframes om-braille-spin {
+  0%   { content: "⠋"; }
+  10%  { content: "⠙"; }
+  20%  { content: "⠹"; }
+  30%  { content: "⠸"; }
+  40%  { content: "⠼"; }
+  50%  { content: "⠴"; }
+  60%  { content: "⠦"; }
+  70%  { content: "⠧"; }
+  80%  { content: "⠇"; }
+  90%  { content: "⠏"; }
+  100% { content: "⠋"; }
+}
+
+/* Phase chips — PLAN / EXECUTE / REFLECT / VERIFY / DONE */
+.om-phase-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono-xythos), 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid;
+  transition: all 0.2s ease;
+}
+.om-phase-chip[data-phase="INIT"]     { color: #888; border-color: #444; background: rgba(136,136,136,0.05); }
+.om-phase-chip[data-phase="PLAN"]     { color: #38F0D0; border-color: rgba(56,240,208,0.35); background: rgba(56,240,208,0.06); }
+.om-phase-chip[data-phase="EXECUTE"]  { color: #FFC56B; border-color: rgba(255,197,107,0.35); background: rgba(255,197,107,0.06); }
+.om-phase-chip[data-phase="REFLECT"]  { color: #B984FF; border-color: rgba(185,132,255,0.35); background: rgba(185,132,255,0.06); }
+.om-phase-chip[data-phase="VERIFY"]   { color: #FF6EC7; border-color: rgba(255,110,199,0.35); background: rgba(255,110,199,0.06); }
+.om-phase-chip[data-phase="DONE"]     { color: #44DD44; border-color: rgba(68,221,68,0.35); background: rgba(68,221,68,0.06); }
+.om-phase-chip[data-active="true"] {
+  box-shadow: 0 0 12px -2px currentColor;
+}
+
+/* Terminal panel — subtle 1px border, transparent bg */
+.om-panel {
+  padding: 12px 14px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.om-panel-header {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Severity badges */
+.om-sev {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+}
+.om-sev-Critical { color: #FF4444; border-color: rgba(255,68,68,0.5); background: rgba(255,68,68,0.1); }
+.om-sev-High     { color: #FF8800; border-color: rgba(255,136,0,0.5); background: rgba(255,136,0,0.1); }
+.om-sev-Medium   { color: #FFC400; border-color: rgba(255,196,0,0.5); background: rgba(255,196,0,0.1); }
+.om-sev-Low      { color: #44DD44; border-color: rgba(68,221,68,0.5); background: rgba(68,221,68,0.1); }
+.om-sev-Info     { color: #888888; border-color: rgba(136,136,136,0.5); background: rgba(136,136,136,0.1); }
+
+/* Budget bar */
+.om-budget-bar {
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.om-budget-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease, background-color 0.4s ease;
+}
+
+/* Sidebar layout — matches OpenMythos narrow left sidebar */
+.om-sidebar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  width: 280px !important;
+  z-index: 40 !important;
+  padding: 56px 16px 16px !important;
+  overflow-y: auto !important;
+  border-right: 1px solid rgba(255,255,255,0.06) !important;
+  background: rgba(5, 3, 12, 0.6) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+}
+.om-sidebar::-webkit-scrollbar { width: 4px; }
+.om-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* Landing page logo — pixel art XYTHOS 5 */
+.om-logo-pixel {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Reasoning block — italic, dimmed, like a thinking indicator */
+.om-reasoning {
+  font-family: var(--font-mono-xythos), monospace;
+  font-size: 0.92em;
+  color: rgba(185, 132, 255, 0.75);
+  font-style: italic;
+  border-left: 2px solid rgba(185, 132, 255, 0.4);
+  padding-left: 10px;
+}
+
+/* Tool output — preformatted, scrollable, with char count */
+.om-tool-output {
+  font-family: var(--font-mono-xythos), monospace;
+  font-size: 10.5px;
+  line-height: 1.5;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 4px;
+  padding: 8px 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: rgba(255, 255, 255, 0.75);
+}
+.om-tool-output-meta {
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.35);
+  text-align: right;
+  margin-top: 4px;
+  letter-spacing: 0.08em;
+}

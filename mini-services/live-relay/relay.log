@@ -1,0 +1,2 @@
+$ bun --hot index.ts
+error: Cannot find module '@google/genai' from '/home/z/my-project/mini-services/live-relay/index.ts'
